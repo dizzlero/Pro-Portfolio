@@ -1,0 +1,48 @@
+{
+  "lastUpdated": "2026-03-05",
+  "version": 1,
+  "racional": {
+    "totalUSD": 25037.41,
+    "pnlMonthUSD": -1282.33,
+    "pnlYTD_USD": -1485.48,
+    "holdings": [
+      { "symbol": "VOO",  "name": "Vanguard S&P 500 ETF",      "qty": 12.929, "cost": 523.21,  "price": 631.04,  "value": 8159.14,  "pnl": 1394.14,  "beta": 1.00, "vol": 15.2, "rsi": 44 },
+      { "symbol": "QQQM", "name": "Invesco NASDAQ 100 ETF",    "qty": 18.887, "cost": 201.19,  "price": 250.06,  "value": 4722.99,  "pnl": 922.99,   "beta": 1.15, "vol": 18.8, "rsi": 41 },
+      { "symbol": "QQQ",  "name": "Invesco QQQ ETF",           "qty": 5.259,  "cost": null,    "price": 607.29,  "value": 3194.22,  "pnl": 3194.22,  "beta": 1.15, "vol": 18.5, "rsi": 42 },
+      { "symbol": "TMF",  "name": "Direxion 20yr T-Bond 3x",   "qty": 92.386, "cost": 38.49,   "price": 41.77,   "value": 3858.98,  "pnl": 303.24,   "beta": -0.80, "vol": 52.0, "rsi": 55 },
+      { "symbol": "META", "name": "Meta Platforms",            "qty": 2.583,  "cost": 586.19,  "price": 648.18,  "value": 1674.57,  "pnl": 160.16,   "beta": 1.25, "vol": 28.4, "rsi": 48 },
+      { "symbol": "NVDA", "name": "NVIDIA Corporation",        "qty": 6.030,  "cost": 126.91,  "price": 177.19,  "value": 1068.46,  "pnl": 303.17,   "beta": 1.65, "vol": 42.1, "rsi": 38 },
+      { "symbol": "HOOD", "name": "Robinhood Markets",         "qty": 14.024, "cost": 106.96,  "price": 75.85,   "value": 1063.76,  "pnl": -436.24,  "beta": 1.80, "vol": 55.3, "rsi": 32 },
+      { "symbol": "HIMS", "name": "Hims & Hers Health",        "qty": 68.864, "cost": 48.48,   "price": 14.52,   "value": 999.91,   "pnl": -2338.92, "beta": 1.50, "vol": 65.8, "rsi": 28 },
+      { "symbol": "TQQQ", "name": "ProShares UltraPro QQQ",   "qty": 3.366,  "cost": null,    "price": 49.52,   "value": 166.70,   "pnl": 166.70,   "beta": 3.00, "vol": 55.0, "rsi": 40 }
+    ]
+  },
+  "renta4": {
+    "totalCLP": 4330447,
+    "pnlMonthPct": -1.19,
+    "pnlYTD_pct": -13.27,
+    "holdings": [
+      { "symbol": "CMPC.SN", "name": "CMPC S.A.", "qty": 3359, "cost": 1484.90, "price": 1293, "value": 4343187, "pnl": -644585, "beta": 0.85, "vol": 22.0, "rsi": 35 }
+    ]
+  },
+  "larrainvial": {
+    "totalCLP": 4623922,
+    "aportesYTD": 5000000,
+    "pnlYTD_CLP": -376078,
+    "holdings": [
+      { "symbol": "FMLVENFOQE",  "name": "LV Enfoque A",              "qty": 474.169, "costUnit": 4366.47,   "price": 3909.40,  "value": 1853715, "pnlPct": -10.47 },
+      { "symbol": "CFIFALCTLP", "name": "FI Falcom Tactical Latam",   "qty": 23.000,  "costUnit": 126738.39, "price": 120443.79, "value": 2770207, "pnlPct": -4.97  }
+    ]
+  },
+  "riskMetrics": {
+    "sharpeRatio": 0.42,
+    "sortinoRatio": 0.61,
+    "betaPortfolio": 1.24,
+    "maxDrawdown": -14.2,
+    "volatilityAnnual": 18.3,
+    "var95_1d_usd": -892,
+    "cvar95_usd": -1347,
+    "var99_1d_usd": -1512
+  },
+  "snapshots": []
+}

@@ -1,0 +1,10 @@
+{
+  "name": "portfolio-v2-pro",
+  "version": "2.0.0",
+  "description": "Portfolio.PRO V2 — Dashboard avanzado de inversiones con Risk Lab, Monte Carlo, Macro y Señales",
+  "private": true,
+  "scripts": {
+    "dev": "npx serve .",
+    "start": "npx serve ."
+  }
+}

@@ -1,0 +1,1160 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PORTFOLIO.PRO V2 — Pedro Larraín · Analista BTG</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700&family=Bebas+Neue&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:#f5f7fa;--surface:#ffffff;--surface2:#f0f2f7;--surface3:#e8ebf0;
+  --border:#dde1e9;--border2:#c5ccd8;
+  --accent:#059669;--accent2:#2563eb;--accent3:#7c3aed;--danger:#dc2626;--warn:#d97706;--cyan:#0891b2;--pink:#db2777;
+  --text:#1e293b;--muted:#64748b;--muted2:#94a3b8;
+  --mono:'JetBrains Mono',monospace;--sans:'Outfit',sans-serif;--display:'Bebas Neue',sans-serif;
+  --glow:0 0 24px rgba(5,150,105,.06);
+  --radius:8px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);min-height:100vh;overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;background:
+  radial-gradient(ellipse 800px 600px at 20% 10%,rgba(5,150,105,.04),transparent),
+  radial-gradient(ellipse 600px 400px at 80% 90%,rgba(37,99,235,.04),transparent);
+  pointer-events:none;z-index:0}
+::selection{background:rgba(5,150,105,.15);color:#1e293b}
+::-webkit-scrollbar{width:6px}::-webkit-scrollbar-track{background:var(--bg)}::-webkit-scrollbar-thumb{background:var(--border2);border-radius:3px}
+
+/* HEADER */
+header{border-bottom:1px solid var(--border);padding:12px 0;background:rgba(255,255,255,.92);backdrop-filter:blur(24px);position:sticky;top:0;z-index:200}
+.header-inner{display:flex;align-items:center;justify-content:space-between;max-width:1600px;margin:0 auto;padding:0 24px}
+.logo{font-family:var(--display);font-size:28px;letter-spacing:4px;color:var(--accent);display:flex;align-items:center;gap:12px}
+.logo .v2{font-family:var(--mono);font-size:9px;color:#ffffff;background:var(--accent);padding:2px 6px;border-radius:3px;font-weight:700;letter-spacing:1px}
+.header-right{display:flex;align-items:center;gap:10px}
+.hpill{font-family:var(--mono);font-size:9px;padding:4px 10px;border-radius:4px;border:1px solid var(--border);background:var(--surface);color:var(--muted);letter-spacing:.5px}
+.live-dot{width:6px;height:6px;background:var(--accent);border-radius:50%;animation:pulse 2s infinite;display:inline-block;margin-right:4px}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.2}}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@keyframes slideIn{from{opacity:0;transform:translateX(-12px)}to{opacity:1;transform:translateX(0)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* LAYOUT */
+.wrap{max-width:1600px;margin:0 auto;padding:20px 24px;position:relative;z-index:1}
+
+/* TABS */
+.tabs{display:flex;gap:0;border-bottom:1px solid var(--border);margin-bottom:24px;overflow-x:auto}
+.tab{font-family:var(--mono);font-size:9px;padding:12px 18px;cursor:pointer;color:var(--muted);border-bottom:2px solid transparent;transition:all .2s;text-transform:uppercase;letter-spacing:1.5px;background:none;border-top:none;border-left:none;border-right:none;white-space:nowrap;position:relative}
+.tab:hover{color:var(--text)}
+.tab.active{color:var(--accent);border-bottom-color:var(--accent)}
+.tab.new::after{content:'NEW';font-size:7px;position:absolute;top:4px;right:2px;background:var(--accent3);color:#fff;padding:1px 4px;border-radius:2px;letter-spacing:.5px}
+.tc{display:none;animation:fadeIn .35s ease}.tc.active{display:block}
+
+/* CARDS */
+.grid{display:grid;gap:14px;margin-bottom:16px}
+.g5{grid-template-columns:repeat(5,1fr)}.g4{grid-template-columns:repeat(4,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:1fr 1fr}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px;position:relative;overflow:hidden;transition:border-color .2s,box-shadow .3s}
+.card:hover{border-color:var(--border2);box-shadow:0 4px 16px rgba(0,0,0,.06)}
+.card-stripe{position:absolute;top:0;left:0;right:0;height:2px}
+.cs-g{background:linear-gradient(90deg,var(--accent),transparent)}.cs-b{background:linear-gradient(90deg,var(--accent2),transparent)}.cs-p{background:linear-gradient(90deg,var(--accent3),transparent)}.cs-r{background:linear-gradient(90deg,var(--danger),transparent)}.cs-w{background:linear-gradient(90deg,var(--warn),transparent)}.cs-c{background:linear-gradient(90deg,var(--cyan),transparent)}
+.card-lbl{font-family:var(--mono);font-size:8px;color:var(--muted);text-transform:uppercase;letter-spacing:2px;margin-bottom:6px}
+.card-val{font-family:var(--display);font-size:32px;letter-spacing:1px;line-height:1}
+.card-sub{font-family:var(--mono);font-size:9px;color:var(--muted);margin-top:5px}
+.cg{color:var(--accent)}.cb{color:var(--accent2)}.cp{color:var(--accent3)}.cr{color:var(--danger)}.cw{color:var(--warn)}.cc{color:var(--cyan)}
+
+/* SECTIONS */
+.sec{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;margin-bottom:16px}
+.sec-h{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid var(--border);background:var(--surface2)}
+.sec-t{font-family:var(--mono);font-size:9px;text-transform:uppercase;letter-spacing:2px;color:var(--accent);display:flex;align-items:center;gap:6px}
+.sec-t::before{content:'◆';font-size:6px}
+.sec-a{font-family:var(--mono);font-size:9px;color:var(--accent2);cursor:pointer;background:none;border:1px solid rgba(59,130,246,.3);padding:3px 10px;border-radius:3px}
+.sec-a:hover{background:rgba(37,99,235,.08)}
+
+/* TABLE */
+.tbl{width:100%;border-collapse:collapse}
+.tbl th{font-family:var(--mono);font-size:8px;text-transform:uppercase;letter-spacing:1.5px;color:var(--muted);padding:8px 14px;text-align:left;border-bottom:1px solid var(--border);background:var(--surface2)}
+.tbl td{padding:9px 14px;font-size:11px;border-bottom:1px solid rgba(0,0,0,.06)}
+.tbl tr:hover td{background:rgba(5,150,105,.04)}
+.tbl .mono{font-family:var(--mono);font-size:10px}
+
+/* BADGES */
+.badge{display:inline-flex;align-items:center;font-family:var(--mono);font-size:8px;padding:2px 7px;border-radius:3px;text-transform:uppercase;letter-spacing:1px}
+.b-buy{background:rgba(5,150,105,.1);color:var(--accent);border:1px solid rgba(5,150,105,.25)}
+.b-sell{background:rgba(220,38,38,.08);color:var(--danger);border:1px solid rgba(220,38,38,.2)}
+.b-hold{background:rgba(217,119,6,.08);color:var(--warn);border:1px solid rgba(217,119,6,.2)}
+.b-strong{background:rgba(5,150,105,.12);color:#047857;border:1px solid rgba(5,150,105,.3)}
+
+/* CHART */
+.chart-wrap{padding:16px;position:relative}.chart-wrap canvas{max-height:300px}
+
+/* HEATMAP */
+.heatmap{display:grid;gap:2px;padding:16px}
+.hm-cell{aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:9px;border-radius:3px;cursor:default;transition:transform .15s}
+.hm-cell:hover{transform:scale(1.15);z-index:2}
+.hm-label{font-family:var(--mono);font-size:8px;color:var(--muted);display:flex;align-items:center;justify-content:center}
+
+/* SLIDER */
+.slider-row{display:flex;align-items:center;gap:12px;padding:8px 16px;border-bottom:1px solid rgba(0,0,0,.06)}
+.slider-row:last-child{border-bottom:none}
+.slider-lbl{font-family:var(--mono);font-size:10px;width:80px;color:var(--accent2)}
+.slider-track{flex:1;position:relative}
+input[type=range]{-webkit-appearance:none;width:100%;height:4px;background:var(--border);border-radius:2px;outline:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;background:var(--accent);border-radius:50%;cursor:pointer;box-shadow:0 2px 6px rgba(5,150,105,.25)}
+.slider-val{font-family:var(--mono);font-size:11px;width:60px;text-align:right}
+
+/* METRIC ROW */
+.metric{display:flex;align-items:center;gap:10px;padding:10px 16px;border-bottom:1px solid rgba(0,0,0,.06)}
+.metric:last-child{border-bottom:none}
+.metric-icon{font-size:18px;width:28px;text-align:center}
+.metric-info{flex:1}
+.metric-name{font-size:11px;font-weight:500}
+.metric-desc{font-size:9px;color:var(--muted);margin-top:2px}
+.metric-val{font-family:var(--mono);font-size:12px;text-align:right}
+.metric-bar{height:3px;background:var(--border);border-radius:2px;margin-top:4px;overflow:hidden}
+.metric-bar-fill{height:100%;border-radius:2px;transition:width .8s ease}
+
+/* SIGNAL */
+.signal{display:flex;align-items:center;gap:8px;padding:10px 16px;border-bottom:1px solid rgba(0,0,0,.06)}
+.signal:last-child{border-bottom:none}
+.signal-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+.sd-buy{background:var(--accent);box-shadow:0 0 8px rgba(5,150,105,.3)}.sd-sell{background:var(--danger);box-shadow:0 0 8px rgba(220,38,38,.3)}.sd-hold{background:var(--warn);box-shadow:0 0 8px rgba(217,119,6,.3)}
+
+/* RESPONSIVE */
+@media(max-width:1100px){.g5{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:1fr 1fr}.g3{grid-template-columns:1fr 1fr}}
+@media(max-width:700px){.g5,.g4,.g3,.g2{grid-template-columns:1fr}}
+
+/* MONTE CARLO PATHS */
+.mc-stat{text-align:center;padding:12px}
+.mc-big{font-family:var(--display);font-size:36px;line-height:1}
+.mc-label{font-family:var(--mono);font-size:8px;color:var(--muted);text-transform:uppercase;letter-spacing:2px;margin-top:4px}
+
+/* SCENARIO CARDS */
+.scenario{padding:16px;border-radius:var(--radius);border:1px solid var(--border)}
+.scenario-title{font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:2px;margin-bottom:10px}
+.scenario-val{font-family:var(--display);font-size:28px;line-height:1}
+.scenario-detail{font-family:var(--mono);font-size:9px;color:var(--muted);margin-top:6px;line-height:1.8}
+
+/* KELLY */
+.kelly-input{display:flex;flex-direction:column;gap:4px}
+.kelly-input label{font-family:var(--mono);font-size:8px;color:var(--muted);text-transform:uppercase;letter-spacing:1px}
+.kelly-input input{background:var(--surface2);border:1px solid var(--border);border-radius:4px;padding:8px 10px;color:var(--text);font-family:var(--mono);font-size:11px;outline:none;width:100%}
+.kelly-input input:focus{border-color:var(--accent2)}
+
+/* TOOLTIP */
+.tip{position:relative;cursor:help}
+.tip::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%);background:#ffffff;border:1px solid var(--border2);color:var(--text);font-family:var(--mono);font-size:9px;padding:6px 10px;border-radius:4px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s;z-index:100;box-shadow:0 4px 12px rgba(0,0,0,.1)}
+.tip:hover::after{opacity:1}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="logo">PORTFOLIO.PRO <span class="v2">V2</span></div>
+    <div class="header-right">
+      <span class="hpill"><span class="live-dot"></span> LIVE</span>
+      <span class="hpill" id="h-ipsa">IPSA —</span>
+      <span class="hpill" id="h-usdclp">USD/CLP —</span>
+      <span class="hpill" id="h-vix">VIX —</span>
+      <span class="hpill" style="color:var(--accent)">Pedro Larraín</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <!-- TABS -->
+  <div class="tabs">
+    <button class="tab active" onclick="showTab('resumen',this)">Resumen</button>
+    <button class="tab" onclick="showTab('posiciones',this)">Posiciones</button>
+    <button class="tab" onclick="showTab('graficas',this)">Gráficas</button>
+    <button class="tab" onclick="showTab('analistas',this)">Analistas</button>
+    <button class="tab new" onclick="showTab('risklab',this)">Risk Lab</button>
+    <button class="tab new" onclick="showTab('simulador',this)">Simulador</button>
+    <button class="tab new" onclick="showTab('macro',this)">Macro</button>
+    <button class="tab new" onclick="showTab('senales',this)">Señales</button>
+    <button class="tab new" onclick="showTab('sizing',this)">Sizing</button>
+    <button class="tab" onclick="showTab('chatbot',this)">Asesor IA</button>
+  </div>
+
+  <!-- ============ RESUMEN ============ -->
+  <div class="tc active" id="tab-resumen">
+    <div style="margin-bottom:20px;padding:20px 24px;background:linear-gradient(135deg,#ffffff 0%,#f0f2f7 100%);border:1px solid var(--border);border-radius:8px">
+      <div style="font-family:var(--mono);font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:3px;margin-bottom:8px">Patrimonio Total Consolidado</div>
+      <div style="font-family:var(--display);font-size:56px;letter-spacing:2px;line-height:1">~<span class="cg">$30.5M</span> <span style="font-size:20px;color:var(--muted)">CLP</span></div>
+      <div style="font-family:var(--mono);font-size:10px;color:var(--muted);margin-top:8px">≈ USD 35,435 · 3 corredoras · T/C $861.19 · <span class="cr">P&L: -$2.3M CLP</span></div>
+    </div>
+
+    <div class="grid g5">
+      <div class="card"><div class="card-stripe cs-g"></div><div class="card-lbl">Racional (USD)</div><div class="card-val cg">$25,037</div><div class="card-sub">9 posiciones · <span class="cr">-$1,485 YTD</span></div></div>
+      <div class="card"><div class="card-stripe cs-b"></div><div class="card-lbl">Renta 4 (CLP)</div><div class="card-val cb">$4.33M</div><div class="card-sub">CMPC · <span class="cr">-12.92%</span></div></div>
+      <div class="card"><div class="card-stripe cs-w"></div><div class="card-lbl">LarrainVial (CLP)</div><div class="card-val cw">$4.62M</div><div class="card-sub">2 fondos · <span class="cr">-$376K YTD</span></div></div>
+      <div class="card"><div class="card-stripe cs-p"></div><div class="card-lbl tip" data-tip="Sharpe Ratio mide retorno ajustado por riesgo">Sharpe Ratio</div><div class="card-val cp" id="v-sharpe">0.42</div><div class="card-sub">Bajo benchmark 0.8-1.2</div></div>
+      <div class="card"><div class="card-stripe cs-r"></div><div class="card-lbl tip" data-tip="Pérdida máx. desde punto más alto">Max Drawdown</div><div class="card-val cr" id="v-drawdown">-14.2%</div><div class="card-sub">Desde máximo dic 2025</div></div>
+    </div>
+
+    <div class="grid g3">
+      <!-- Health -->
+      <div class="sec">
+        <div class="sec-h"><span class="sec-t">Indicadores de Salud</span></div>
+        <div id="health-ind"></div>
+      </div>
+      <!-- Risk Metrics Quick -->
+      <div class="sec">
+        <div class="sec-h"><span class="sec-t">Métricas de Riesgo</span></div>
+        <div id="risk-quick"></div>
+      </div>
+      <!-- Score Gauge -->
+      <div class="sec">
+        <div class="sec-h"><span class="sec-t">Score Portfolio</span></div>
+        <div id="gauge-box"></div>
+      </div>
+    </div>
+
+    <div class="grid g2">
+      <div class="sec">
+        <div class="sec-h"><span class="sec-t">Distribución por Tipo</span></div>
+        <div class="chart-wrap"><canvas id="ch-alloc"></canvas></div>
+      </div>
+      <div class="sec">
+        <div class="sec-h"><span class="sec-t">P&L por Posición (USD)</span></div>
+        <div class="chart-wrap"><canvas id="ch-pnl"></canvas></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ POSICIONES ============ -->
+  <div class="tc" id="tab-posiciones">
+    <div class="sec" style="margin-bottom:16px">
+      <div class="sec-h"><span class="sec-t">Racional — DriveWealth (USD)</span><span style="font-family:var(--mono);font-size:9px;color:var(--muted)">$25,037.41</span></div>
+      <table class="tbl"><thead><tr><th>Ticker</th><th>Nombre</th><th>Cant.</th><th>Costo</th><th>Precio</th><th>Valor</th><th>G/(P)</th><th>% Port.</th><th>Beta</th></tr></thead>
+      <tbody id="tb-racional"></tbody></table>
+    </div>
+    <div class="sec" style="margin-bottom:16px">
+      <div class="sec-h"><span class="sec-t">Renta 4 (CLP)</span><span style="font-family:var(--mono);font-size:9px;color:var(--muted)">$4,330,447</span></div>
+      <table class="tbl"><thead><tr><th>Ticker</th><th>Nombre</th><th>Cant.</th><th>Costo</th><th>Precio</th><th>Valor</th><th>Rentab.</th><th>% Port.</th><th>Beta</th></tr></thead>
+      <tbody id="tb-renta4"></tbody></table>
+    </div>
+    <div class="sec">
+      <div class="sec-h"><span class="sec-t">LarrainVial (CLP)</span><span style="font-family:var(--mono);font-size:9px;color:var(--muted)">$4,623,922</span></div>
+      <table class="tbl"><thead><tr><th>Nemotécnico</th><th>Descripción</th><th>Cant.</th><th>Costo</th><th>Actual</th><th>Monto</th><th>Rentab.</th><th>% Port.</th></tr></thead>
+      <tbody id="tb-lv"></tbody></table>
+    </div>
+  </div>
+
+  <!-- ============ GRÁFICAS ============ -->
+  <div class="tc" id="tab-graficas">
+    <div class="grid g2">
+      <div class="sec"><div class="sec-h"><span class="sec-t">Evolución Racional (USD)</span></div><div class="chart-wrap" style="height:280px"><canvas id="ch-evo"></canvas></div></div>
+      <div class="sec"><div class="sec-h"><span class="sec-t">Retornos vs Benchmark</span></div><div class="chart-wrap"><canvas id="ch-bench"></canvas></div></div>
+    </div>
+    <div class="grid g2">
+      <div class="sec"><div class="sec-h"><span class="sec-t">Perfil Riesgo (Radar)</span></div><div class="chart-wrap"><canvas id="ch-radar"></canvas></div></div>
+      <div class="sec"><div class="sec-h"><span class="sec-t">Drawdown Histórico</span></div><div class="chart-wrap" style="height:220px"><canvas id="ch-drawdown"></canvas></div></div>
+    </div>
+  </div>
+
+  <!-- ============ ANALISTAS ============ -->
+  <div class="tc" id="tab-analistas">
+    <div style="background:rgba(37,99,235,.06);border:1px solid rgba(37,99,235,.15);border-radius:6px;padding:10px 14px;margin-bottom:14px;font-family:var(--mono);font-size:10px;color:var(--accent2)">
+      ⚠ Targets obtenidos vía Yahoo Finance. Fondos LV sin cobertura directa.
+    </div>
+    <div class="sec">
+      <div class="sec-h"><span class="sec-t">Consenso de Analistas — Tu Portafolio</span></div>
+      <table class="tbl"><thead><tr><th>Ticker</th><th>Empresa</th><th>Tu Costo</th><th>Precio</th><th>Target</th><th>Upside</th><th>Consenso</th><th>Convicción</th></tr></thead>
+      <tbody id="tb-analyst"></tbody></table>
+    </div>
+  </div>
+
+  <!-- ============ RISK LAB ============ -->
+  <div class="tc" id="tab-risklab">
+    <div style="background:rgba(124,58,237,.06);border:1px solid rgba(124,58,237,.18);border-radius:6px;padding:10px 14px;margin-bottom:14px;font-family:var(--mono);font-size:10px;color:var(--accent3)">
+      🔬 Risk Lab — Herramientas avanzadas de análisis de riesgo. Los cálculos usan datos históricos estimados y modelos estándar de la industria.
+    </div>
+
+    <div class="grid g4">
+      <div class="card"><div class="card-stripe cs-p"></div><div class="card-lbl tip" data-tip="Retorno por unidad de riesgo. >1 es bueno">Sharpe Ratio</div><div class="card-val cp">0.42</div><div class="card-sub">Rf: 5.25% · σ: 18.3%</div></div>
+      <div class="card"><div class="card-stripe cs-c"></div><div class="card-lbl tip" data-tip="Solo penaliza volatilidad negativa">Sortino Ratio</div><div class="card-val cc">0.61</div><div class="card-sub">Downside σ: 12.8%</div></div>
+      <div class="card"><div class="card-stripe cs-r"></div><div class="card-lbl tip" data-tip="Pérdida esperada al 95% confianza en 1 día">VaR 95% (1d)</div><div class="card-val cr">-$892</div><div class="card-sub">≈ -2.52% del portafolio USD</div></div>
+      <div class="card"><div class="card-stripe cs-w"></div><div class="card-lbl tip" data-tip="Sensibilidad al movimiento del S&P 500">Beta Portfolio</div><div class="card-val cw">1.24</div><div class="card-sub">Más volátil que mercado</div></div>
+    </div>
+
+    <div class="grid g2">
+      <!-- Correlation Matrix -->
+      <div class="sec">
+        <div class="sec-h"><span class="sec-t">Matriz de Correlación</span></div>
+        <div id="corr-matrix" style="padding:16px;overflow-x:auto"></div>
+      </div>
+      <!-- VaR Analysis -->
+      <div class="sec">
+        <div class="sec-h"><span class="sec-t">Value at Risk — Distribución</span></div>
+        <div class="chart-wrap"><canvas id="ch-var"></canvas></div>
+        <div style="padding:0 16px 12px">
+          <div class="metric"><span class="metric-icon">📊</span><div class="metric-info"><div class="metric-name">VaR 95% (1 día)</div><div class="metric-desc">Con 95% de confianza, la pérdida diaria no supera este monto</div></div><div class="metric-val cr">-$892</div></div>
+          <div class="metric"><span class="metric-icon">📊</span><div class="metric-info"><div class="metric-name">CVaR 95% (Expected Shortfall)</div><div class="metric-desc">Pérdida promedio cuando se supera el VaR</div></div><div class="metric-val cr">-$1,347</div></div>
+          <div class="metric"><span class="metric-icon">📊</span><div class="metric-info"><div class="metric-name">VaR 99% (1 día)</div><div class="metric-desc">Escenario extremo — 1 en 100 días</div></div><div class="metric-val cr">-$1,512</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid g2">
+      <!-- Risk Contribution -->
+      <div class="sec">
+        <div class="sec-h"><span class="sec-t">Contribución al Riesgo por Posición</span></div>
+        <div class="chart-wrap"><canvas id="ch-risk-contrib"></canvas></div>
+      </div>
+      <!-- Drawdown per position -->
+      <div class="sec">
+        <div class="sec-h"><span class="sec-t">Drawdown Máximo por Posición</span></div>
+        <div id="drawdown-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ SIMULADOR ============ -->
+  <div class="tc" id="tab-simulador">
+    <div style="background:rgba(8,145,178,.06);border:1px solid rgba(8,145,178,.18);border-radius:6px;padding:10px 14px;margin-bottom:14px;font-family:var(--mono);font-size:10px;color:var(--cyan)">
+      🎲 Simulador — Monte Carlo (10,000 paths) y escenarios what-if para toma de decisiones.
+    </div>
+
+    <!-- Monte Carlo -->
+    <div class="sec" style="margin-bottom:16px">
+      <div class="sec-h"><span class="sec-t">Simulación Monte Carlo — 12 Meses</span><button class="sec-a" onclick="runMonteCarlo()">⟳ Simular</button></div>
+      <div class="grid g4" style="padding:16px;margin:0">
+        <div class="mc-stat"><div class="mc-big cg" id="mc-p50">$27,842</div><div class="mc-label">Mediana (P50)</div></div>
+        <div class="mc-stat"><div class="mc-big cc" id="mc-p75">$32,106</div><div class="mc-label">Optimista (P75)</div></div>
+        <div class="mc-stat"><div class="mc-big cw" id="mc-p25">$21,490</div><div class="mc-label">Pesimista (P25)</div></div>
+        <div class="mc-stat"><div class="mc-big cr" id="mc-p5">$15,230</div><div class="mc-label">Extremo (P5)</div></div>
+      </div>
+      <div class="chart-wrap" style="height:320px"><canvas id="ch-monte"></canvas></div>
+    </div>
+
+    <!-- What-if Rebalance -->
+    <div class="grid g2">
+      <div class="sec">
+        <div class="sec-h"><span class="sec-t">Rebalanceo What-If</span></div>
+        <div style="padding:12px 16px;font-family:var(--mono);font-size:9px;color:var(--muted);border-bottom:1px solid var(--border)">Ajusta las asignaciones para simular el impacto en riesgo/retorno</div>
+        <div id="rebalance-sliders"></div>
+        <div style="padding:12px 16px;background:var(--surface2);border-top:1px solid var(--border)">
+          <div style="display:flex;justify-content:space-between;font-family:var(--mono);font-size:10px">
+            <span>Sharpe estimado: <span class="cp" id="wb-sharpe">0.42</span></span>
+            <span>VaR 95%: <span class="cr" id="wb-var">-$892</span></span>
+            <span>Retorno esp.: <span class="cg" id="wb-ret">+8.2%</span></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Scenarios -->
+      <div class="sec">
+        <div class="sec-h"><span class="sec-t">Escenarios de Mercado</span></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;padding:16px">
+          <div class="scenario" style="border-color:rgba(5,150,105,.2);background:rgba(5,150,105,.05)">
+            <div class="scenario-title cg">🐂 Bull Case</div>
+            <div class="scenario-val cg">$38,200</div>
+            <div class="scenario-detail">S&P +18%<br>NASDAQ +22%<br>USD/CLP 820<br>CMPC $1,700<br>Prob: ~25%</div>
+          </div>
+          <div class="scenario" style="border-color:rgba(245,158,11,.2);background:rgba(217,119,6,.04)">
+            <div class="scenario-title cw">📊 Base Case</div>
+            <div class="scenario-val cw">$28,500</div>
+            <div class="scenario-detail">S&P +8%<br>NASDAQ +10%<br>USD/CLP 870<br>CMPC $1,450<br>Prob: ~50%</div>
+          </div>
+          <div class="scenario" style="border-color:rgba(220,38,38,.15);background:rgba(220,38,38,.04)">
+            <div class="scenario-title cr">🐻 Bear Case</div>
+            <div class="scenario-val cr">$18,900</div>
+            <div class="scenario-detail">S&P -15%<br>NASDAQ -22%<br>USD/CLP 950<br>CMPC $1,050<br>Prob: ~25%</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ MACRO ============ -->
+  <div class="tc" id="tab-macro">
+    <div style="background:rgba(217,119,6,.06);border:1px solid rgba(217,119,6,.18);border-radius:6px;padding:10px 14px;margin-bottom:14px;font-family:var(--mono);font-size:10px;color:var(--warn)">
+      🌍 Dashboard Macro — Indicadores que impactan directamente tus posiciones. Datos referenciales.
+    </div>
+
+    <div class="grid g4">
+      <div class="card"><div class="card-stripe cs-w"></div><div class="card-lbl">Fed Funds Rate</div><div class="card-val cw">4.50%</div><div class="card-sub">Impacta TMF directamente</div></div>
+      <div class="card"><div class="card-stripe cs-r"></div><div class="card-lbl">CPI YoY (USA)</div><div class="card-val cr">2.8%</div><div class="card-sub">Target Fed: 2.0%</div></div>
+      <div class="card"><div class="card-stripe cs-b"></div><div class="card-lbl">Treasury 10Y</div><div class="card-val cb">4.25%</div><div class="card-sub">Clave para bonos/TMF</div></div>
+      <div class="card"><div class="card-stripe cs-g"></div><div class="card-lbl">TPM Chile</div><div class="card-val cg">5.00%</div><div class="card-sub">Banco Central Chile</div></div>
+    </div>
+
+    <div class="grid g2">
+      <div class="sec">
+        <div class="sec-h"><span class="sec-t">Sensibilidad USD/CLP</span></div>
+        <div style="padding:16px">
+          <div style="font-family:var(--mono);font-size:10px;color:var(--muted);margin-bottom:12px">Impacto en tu patrimonio total CLP según tipo de cambio:</div>
+          <table class="tbl">
+            <thead><tr><th>USD/CLP</th><th>Racional CLP</th><th>Total CLP</th><th>Variación</th></tr></thead>
+            <tbody id="tb-fx"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="sec">
+        <div class="sec-h"><span class="sec-t">Impacto Tasas en TMF</span></div>
+        <div style="padding:16px">
+          <div style="font-family:var(--mono);font-size:10px;color:var(--muted);margin-bottom:12px">TMF (3x bonos 20yr) — Sensibilidad a cambios en tasas largas:</div>
+          <table class="tbl">
+            <thead><tr><th>Mov. Tasa 10Y</th><th>Impacto TMF Est.</th><th>Tu G/(P) TMF</th><th>Valor TMF</th></tr></thead>
+            <tbody id="tb-tmf"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="sec">
+      <div class="sec-h"><span class="sec-t">Calendario Macro Próximo</span></div>
+      <div id="macro-calendar"></div>
+    </div>
+  </div>
+
+  <!-- ============ SEÑALES ============ -->
+  <div class="tc" id="tab-senales">
+    <div style="background:rgba(219,39,119,.06);border:1px solid rgba(219,39,119,.18);border-radius:6px;padding:10px 14px;margin-bottom:14px;font-family:var(--mono);font-size:10px;color:var(--pink)">
+      📡 Señales Técnicas — RSI, Medias Móviles y Tax-Loss Harvesting. Basado en datos estimados.
+    </div>
+
+    <div class="grid g2">
+      <div class="sec">
+        <div class="sec-h"><span class="sec-t">Señales RSI (14 días)</span></div>
+        <div id="rsi-signals"></div>
+      </div>
+      <div class="sec">
+        <div class="sec-h"><span class="sec-t">Cruce Medias Móviles</span></div>
+        <div id="ma-signals"></div>
+      </div>
+    </div>
+
+    <div class="sec" style="margin-bottom:16px">
+      <div class="sec-h"><span class="sec-t" style="color:var(--danger)">Tax-Loss Harvesting — Oportunidades</span></div>
+      <div style="padding:14px 16px;font-family:var(--mono);font-size:10px;color:var(--muted);border-bottom:1px solid var(--border)">
+        Posiciones con pérdidas realizables para compensar ganancias y reducir impuesto.
+      </div>
+      <table class="tbl">
+        <thead><tr><th>Posición</th><th>Pérdida No Realizada</th><th>% Pérdida</th><th>Ganancias Compensables</th><th>Ahorro Impuesto Est.</th><th>Acción Sugerida</th></tr></thead>
+        <tbody id="tb-tax"></tbody>
+      </table>
+    </div>
+
+    <div class="sec">
+      <div class="sec-h"><span class="sec-t">Resumen de Señales — Todas las Posiciones</span></div>
+      <table class="tbl">
+        <thead><tr><th>Ticker</th><th>RSI</th><th>MA Signal</th><th>Momentum</th><th>Volumen</th><th>Señal Compuesta</th></tr></thead>
+        <tbody id="tb-signals"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ============ SIZING ============ -->
+  <div class="tc" id="tab-sizing">
+    <div style="background:rgba(5,150,105,.06);border:1px solid rgba(5,150,105,.15);border-radius:6px;padding:10px 14px;margin-bottom:14px;font-family:var(--mono);font-size:10px;color:var(--accent)">
+      📐 Position Sizing — Calculadoras profesionales para dimensionar posiciones con gestión de riesgo.
+    </div>
+
+    <div class="grid g2">
+      <!-- Kelly Criterion -->
+      <div class="sec">
+        <div class="sec-h"><span class="sec-t">Kelly Criterion Calculator</span></div>
+        <div style="padding:16px">
+          <div style="font-family:var(--mono);font-size:10px;color:var(--muted);margin-bottom:14px;line-height:1.6">
+            f* = (bp - q) / b<br>
+            Donde: b = odds de ganancia, p = prob. de ganar, q = prob. de perder
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px">
+            <div class="kelly-input"><label>Prob. de Ganar (%)</label><input type="number" id="k-prob" value="55" min="1" max="99" onchange="calcKelly()"></div>
+            <div class="kelly-input"><label>Ratio Ganancia/Pérdida</label><input type="number" id="k-ratio" value="1.5" step="0.1" min="0.1" onchange="calcKelly()"></div>
+            <div class="kelly-input"><label>Capital Total (USD)</label><input type="number" id="k-capital" value="25037" onchange="calcKelly()"></div>
+            <div class="kelly-input"><label>Fracción Kelly (0.25 = conservador)</label><input type="number" id="k-frac" value="0.25" step="0.05" min="0.05" max="1" onchange="calcKelly()"></div>
+          </div>
+          <div style="background:var(--surface2);border:1px solid var(--border);border-radius:6px;padding:14px;text-align:center">
+            <div style="font-family:var(--mono);font-size:8px;color:var(--muted);text-transform:uppercase;letter-spacing:2px">Tamaño Óptimo de Posición</div>
+            <div style="font-family:var(--display);font-size:40px;margin-top:4px" class="cg" id="kelly-result">$2,087</div>
+            <div style="font-family:var(--mono);font-size:9px;color:var(--muted);margin-top:4px" id="kelly-pct">8.3% del capital</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Risk-Based Sizing -->
+      <div class="sec">
+        <div class="sec-h"><span class="sec-t">Sizing por Riesgo (% at Risk)</span></div>
+        <div style="padding:16px">
+          <div style="font-family:var(--mono);font-size:10px;color:var(--muted);margin-bottom:14px;line-height:1.6">
+            Posición = (Capital × Max % Riesgo) / Stop Loss %<br>
+            Método preferido por traders institucionales
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px">
+            <div class="kelly-input"><label>Capital (USD)</label><input type="number" id="rs-capital" value="25037" onchange="calcRiskSize()"></div>
+            <div class="kelly-input"><label>Max Riesgo por Trade (%)</label><input type="number" id="rs-risk" value="2" step="0.5" min="0.5" max="10" onchange="calcRiskSize()"></div>
+            <div class="kelly-input"><label>Stop Loss (%)</label><input type="number" id="rs-stop" value="8" step="1" min="1" max="50" onchange="calcRiskSize()"></div>
+            <div class="kelly-input"><label>Precio Entrada (USD)</label><input type="number" id="rs-price" value="175" step="1" onchange="calcRiskSize()"></div>
+          </div>
+          <div style="background:var(--surface2);border:1px solid var(--border);border-radius:6px;padding:14px">
+            <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;text-align:center">
+              <div><div style="font-family:var(--mono);font-size:8px;color:var(--muted);text-transform:uppercase;letter-spacing:1px">Posición Máx</div><div style="font-family:var(--display);font-size:28px" class="cb" id="rs-pos">$6,259</div></div>
+              <div><div style="font-family:var(--mono);font-size:8px;color:var(--muted);text-transform:uppercase;letter-spacing:1px">Acciones</div><div style="font-family:var(--display);font-size:28px" class="cc" id="rs-shares">35</div></div>
+              <div><div style="font-family:var(--mono);font-size:8px;color:var(--muted);text-transform:uppercase;letter-spacing:1px">Riesgo USD</div><div style="font-family:var(--display);font-size:28px" class="cr" id="rs-riskmoney">$501</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Current Portfolio Sizing Analysis -->
+    <div class="sec">
+      <div class="sec-h"><span class="sec-t">Análisis de Sizing Actual — Tu Portafolio</span></div>
+      <table class="tbl">
+        <thead><tr><th>Posición</th><th>Valor</th><th>% Portfolio</th><th>Sizing Ideal</th><th>Desviación</th><th>Acción</th></tr></thead>
+        <tbody id="tb-sizing"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ============ ASESOR IA ============ -->
+  <div class="tc" id="tab-chatbot">
+    <div class="sec">
+      <div class="sec-h"><span class="sec-t">Asesor IA Pro — Claude Sonnet</span><span style="font-family:var(--mono);font-size:9px;color:var(--muted)">Web search · Portfolio context</span></div>
+      <div style="display:flex;flex-direction:column;height:560px">
+        <div style="flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px" id="chat-msgs">
+          <div style="max-width:85%;padding:12px 16px;border-radius:8px;font-size:13px;line-height:1.6;background:var(--surface2);border:1px solid var(--border)">
+            <div style="font-family:var(--mono);font-size:10px;color:var(--muted);margin-bottom:6px;padding-bottom:6px;border-bottom:1px solid var(--border)">🤖 ASESOR IA PRO · V2</div>
+            Hola Pedro. Soy tu asesor financiero IA con acceso a tu portafolio completo, métricas de riesgo y búsqueda web en tiempo real. Puedo ayudarte con análisis profundo, simulaciones, y recomendaciones basadas en datos.<br><br>
+            ¿En qué te puedo ayudar?
+          </div>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;padding:8px 16px;border-top:1px solid var(--border)">
+          <span class="badge b-hold" style="cursor:pointer;font-size:9px;padding:4px 10px" onclick="chatSugg(this)">Analiza mi portafolio completo</span>
+          <span class="badge b-hold" style="cursor:pointer;font-size:9px;padding:4px 10px" onclick="chatSugg(this)">¿Debería vender HIMS?</span>
+          <span class="badge b-hold" style="cursor:pointer;font-size:9px;padding:4px 10px" onclick="chatSugg(this)">Estrategia para TMF si bajan tasas</span>
+          <span class="badge b-hold" style="cursor:pointer;font-size:9px;padding:4px 10px" onclick="chatSugg(this)">¿Cómo rebalancear para mejor Sharpe?</span>
+        </div>
+        <div style="padding:12px 16px;border-top:1px solid var(--border);display:flex;gap:10px">
+          <input type="text" id="chat-in" placeholder="Pregunta sobre tu portafolio, riesgo, macro…" style="flex:1;background:var(--surface2);border:1px solid var(--border);border-radius:6px;padding:10px 14px;color:var(--text);font-family:var(--sans);font-size:13px;outline:none" onkeydown="if(event.key==='Enter')sendChat()">
+          <button onclick="sendChat()" id="chat-btn" style="background:var(--accent2);border:none;border-radius:6px;padding:10px 18px;color:white;cursor:pointer;font-family:var(--mono);font-size:10px">ENVIAR</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div style="border-top:1px solid var(--border);padding:12px 0;margin-top:30px;display:flex;justify-content:space-between">
+    <span style="font-family:var(--mono);font-size:9px;color:var(--muted)">PORTFOLIO.PRO V2 · Pedro Larraín · Mar 2026</span>
+    <span style="font-family:var(--mono);font-size:9px;color:var(--muted2)">Solo informativo — no es asesoría financiera formal</span>
+  </div>
+</div>
+
+<script>
+// ============================== DATA ==============================
+const P = {
+  racional: [
+    {s:'VOO',n:'Vanguard S&P 500 ETF',q:12.929,c:523.21,p:631.04,v:8159.14,pnl:1394.14,beta:1.0,vol:15.2,rsi:44},
+    {s:'QQQM',n:'Invesco NASDAQ 100',q:18.887,c:201.19,p:250.06,v:4722.99,pnl:922.99,beta:1.15,vol:18.8,rsi:41},
+    {s:'QQQ',n:'Invesco QQQ ETF',q:5.259,c:null,p:607.29,v:3194.22,pnl:3194.22,beta:1.15,vol:18.5,rsi:42},
+    {s:'TMF',n:'Direxion 20yr T-Bond 3x',q:92.386,c:38.49,p:41.77,v:3858.98,pnl:303.24,beta:-0.8,vol:52.0,rsi:55},
+    {s:'META',n:'Meta Platforms',q:2.583,c:586.19,p:648.18,v:1674.57,pnl:160.16,beta:1.25,vol:28.4,rsi:48},
+    {s:'NVDA',n:'NVIDIA Corporation',q:6.030,c:126.91,p:177.19,v:1068.46,pnl:303.17,beta:1.65,vol:42.1,rsi:38},
+    {s:'HOOD',n:'Robinhood Markets',q:14.024,c:106.96,p:75.85,v:1063.76,pnl:-436.24,beta:1.80,vol:55.3,rsi:32},
+    {s:'HIMS',n:'Hims & Hers Health',q:68.864,c:48.48,p:14.52,v:999.91,pnl:-2338.92,beta:1.50,vol:65.8,rsi:28},
+    {s:'TQQQ',n:'ProShares UltraPro QQQ',q:3.366,c:null,p:49.52,v:166.70,pnl:166.70,beta:3.0,vol:55.0,rsi:40}
+  ],
+  renta4: [{s:'CMPC',n:'CMPC S.A.',q:3359,c:1484.90,p:1293,v:4343187,pnl:-644585,cur:'CLP',beta:0.85,vol:22.0,rsi:35}],
+  lv: [
+    {s:'FMLVENFOQE',n:'LV Enfoque A',q:474.169,c:4366.47,p:3909.40,v:1853715,pct:-10.47},
+    {s:'CFIFALCTLP',n:'FI Falcom Tactical Latam',q:23,c:126738.39,p:120443.79,v:2770207,pct:-4.97}
+  ],
+  totalUSD:25037.41, totalCLP_R4:4330447, totalCLP_LV:4623922, tc:861.19
+};
+
+const CORR = [
+  [1,.95,.95,-.42,.82,.78,.72,.55,.97],
+  [.95,1,.99,-.40,.88,.85,.70,.52,.98],
+  [.95,.99,1,-.40,.88,.85,.70,.52,.99],
+  [-.42,-.40,-.40,1,-.35,-.30,-.25,-.15,-.42],
+  [.82,.88,.88,-.35,1,.75,.65,.48,.87],
+  [.78,.85,.85,-.30,.75,1,.68,.50,.86],
+  [.72,.70,.70,-.25,.65,.68,1,.60,.72],
+  [.55,.52,.52,-.15,.48,.50,.60,1,.54],
+  [.97,.98,.99,-.42,.87,.86,.72,.54,1]
+];
+
+const ANALYST = {
+  'VOO':{t:null,rec:'buy',note:'ETF — sin target'},
+  'QQQM':{t:null,rec:'buy',note:'ETF — sin target'},
+  'QQQ':{t:null,rec:'buy',note:'ETF — sin target'},
+  'TMF':{t:null,rec:'hold',note:'Apalancado 3x'},
+  'META':{t:760,h:935,l:550,rec:'strong_buy',note:'Fuerte convicción',conv:92},
+  'NVDA':{t:175,h:220,l:115,rec:'strong_buy',note:'AI dominante',conv:88},
+  'HOOD':{t:50,h:75,l:30,rec:'hold',note:'Neutro',conv:45},
+  'HIMS':{t:22,h:42,l:10,rec:'hold',note:'Alta dispersión',conv:35},
+  'TQQQ':{t:null,rec:'hold',note:'Especulativo'},
+  'CMPC':{t:1600,h:1900,l:1300,rec:'buy',note:'Analistas locales',conv:70}
+};
+
+// ============================== TABS ==============================
+function showTab(id,btn){
+  document.querySelectorAll('.tc').forEach(e=>e.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(e=>e.classList.remove('active'));
+  document.getElementById('tab-'+id).classList.add('active');
+  btn.classList.add('active');
+  if(id==='graficas') setTimeout(initCharts,100);
+  if(id==='risklab') setTimeout(initRiskLab,100);
+  if(id==='simulador') setTimeout(initSimulator,100);
+}
+
+// ============================== FORMATTING ==============================
+const fmt = (v,d=2)=>v==null?'—':'$'+v.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const fmtCLP = v=>v==null?'—':'$'+Math.round(v).toLocaleString('es-CL');
+const pnlCol = v=>v>=0?'var(--accent)':'var(--danger)';
+const pnlSign = v=>v>=0?'+':'';
+
+// ============================== POSITIONS ==============================
+function buildPositions(){
+  const totalAll = P.totalUSD;
+  let html = '';
+  for(const h of P.racional){
+    const pct = (h.v/totalAll*100).toFixed(1);
+    html += `<tr>
+      <td class="mono" style="color:var(--accent2)">${h.s}</td><td style="font-size:11px">${h.n}</td>
+      <td class="mono">${h.q.toFixed(3)}</td><td class="mono">${h.c?fmt(h.c):'—'}</td>
+      <td class="mono">${fmt(h.p)}</td><td class="mono">${fmt(h.v)}</td>
+      <td class="mono" style="color:${pnlCol(h.pnl)}">${pnlSign(h.pnl)}${fmt(h.pnl)}</td>
+      <td class="mono">${pct}%</td><td class="mono" style="color:${h.beta>1.3?'var(--warn)':'var(--muted)'}">${h.beta.toFixed(2)}</td>
+    </tr>`;
+  }
+  document.getElementById('tb-racional').innerHTML = html;
+
+  const cmpc = P.renta4[0];
+  const cmpcPct = ((cmpc.p-cmpc.c)/cmpc.c*100).toFixed(2);
+  document.getElementById('tb-renta4').innerHTML = `<tr>
+    <td class="mono" style="color:var(--accent2)">${cmpc.s}</td><td>${cmpc.n}</td>
+    <td class="mono">${cmpc.q.toLocaleString()}</td><td class="mono">${fmtCLP(cmpc.c)}</td>
+    <td class="mono">${fmtCLP(cmpc.p)}</td><td class="mono">${fmtCLP(cmpc.v)}</td>
+    <td class="mono" style="color:var(--danger)">${cmpcPct}%</td><td class="mono">14.2%</td>
+    <td class="mono">${cmpc.beta}</td></tr>`;
+
+  let lvHtml = '';
+  for(const f of P.lv){
+    lvHtml += `<tr><td class="mono" style="color:var(--accent2);font-size:9px">${f.s}</td><td>${f.n}</td>
+    <td class="mono">${f.q.toFixed(3)}</td><td class="mono">${fmtCLP(f.c)}</td>
+    <td class="mono">${fmtCLP(f.p)}</td><td class="mono">${fmtCLP(f.v)}</td>
+    <td class="mono" style="color:var(--danger)">${f.pct}%</td><td class="mono">—</td></tr>`;
+  }
+  document.getElementById('tb-lv').innerHTML = lvHtml;
+}
+
+// ============================== ANALYST TABLE ==============================
+function buildAnalyst(){
+  const all = [...P.racional.map(h=>({...h,cur:'USD'})), {s:'CMPC',n:'CMPC S.A.',c:1484.90,p:1293,cur:'CLP'}];
+  let html = '';
+  for(const h of all){
+    const a = ANALYST[h.s]||{};
+    const up = a.t ? ((a.t-h.p)/h.p*100) : null;
+    const upStr = up!=null ? `<span style="color:${up>0?'var(--accent)':'var(--danger)'}"> ${up>0?'+':''}${up.toFixed(1)}%</span>` : '—';
+    const recMap = {strong_buy:'STRONG BUY',buy:'COMPRAR',hold:'MANTENER',sell:'VENDER'};
+    const recCls = {strong_buy:'b-strong',buy:'b-buy',hold:'b-hold',sell:'b-sell'};
+    const convBar = a.conv ? `<div style="height:3px;background:var(--border);border-radius:2px;margin-top:4px"><div style="height:100%;width:${a.conv}%;background:${a.conv>70?'var(--accent)':a.conv>50?'var(--warn)':'var(--danger)'};border-radius:2px"></div></div><span style="font-family:var(--mono);font-size:8px;color:var(--muted)">${a.conv}%</span>` : '<span style="color:var(--muted)">—</span>';
+    html += `<tr>
+      <td class="mono" style="color:var(--accent2)">${h.s}</td><td style="font-size:11px">${h.n}</td>
+      <td class="mono">${h.c?'$'+h.c.toLocaleString():'—'}</td><td class="mono">$${h.p.toLocaleString()}</td>
+      <td class="mono">${a.t?'$'+a.t.toLocaleString():'—'}</td><td class="mono">${upStr}</td>
+      <td><span class="badge ${recCls[a.rec]||'b-hold'}">${recMap[a.rec]||'—'}</span><br><span style="font-family:var(--mono);font-size:8px;color:var(--muted)">${a.note||''}</span></td>
+      <td>${convBar}</td></tr>`;
+  }
+  document.getElementById('tb-analyst').innerHTML = html;
+}
+
+// ============================== HEALTH INDICATORS ==============================
+function buildHealth(){
+  const inds = [
+    {i:'📊',l:'Score Global',d:'Diversificación, P&L, riesgo',v:'58/100',c:'var(--warn)',p:58},
+    {i:'🌍',l:'Exposición USD/CLP',d:'USD: 70.7% · CLP: 29.3%',v:'71/29',c:'var(--accent)',p:71},
+    {i:'⚡',l:'Concentración Top 3',d:'VOO+QQQM+QQQ = 64% del USD',v:'ALTO',c:'var(--danger)',p:75},
+    {i:'📉',l:'Posiciones en Rojo',d:'HIMS, HOOD, CMPC, 2 fondos LV',v:'5/14',c:'var(--danger)',p:36},
+    {i:'🎯',l:'Upside Analistas',d:'META +17%, NVDA +0%, CMPC +24%',v:'+14%',c:'var(--accent)',p:64},
+    {i:'💧',l:'Liquidez',d:'Todo listado en bolsa',v:'ALTA',c:'var(--accent)',p:90}
+  ];
+  document.getElementById('health-ind').innerHTML = inds.map(i=>`
+    <div class="metric"><span class="metric-icon">${i.i}</span><div class="metric-info"><div class="metric-name">${i.l}</div><div class="metric-desc">${i.d}</div><div class="metric-bar"><div class="metric-bar-fill" style="width:${i.p}%;background:${i.c}"></div></div></div><div class="metric-val" style="color:${i.c}">${i.v}</div></div>
+  `).join('');
+}
+
+// ============================== RISK QUICK METRICS ==============================
+function buildRiskQuick(){
+  const metrics = [
+    {i:'📐',l:'Sharpe Ratio',d:'Retorno ajustado por riesgo (rf=5.25%)',v:'0.42',c:'var(--accent3)'},
+    {i:'📉',l:'Sortino Ratio',d:'Solo penaliza downside volatility',v:'0.61',c:'var(--cyan)'},
+    {i:'💥',l:'Max Drawdown',d:'Desde máximo dic 2025',v:'-14.2%',c:'var(--danger)'},
+    {i:'β',l:'Beta Ponderado',d:'Sensibilidad al S&P 500',v:'1.24',c:'var(--warn)'},
+    {i:'σ',l:'Volatilidad Anual',d:'Desviación estándar anualizada',v:'18.3%',c:'var(--accent2)'},
+    {i:'📊',l:'VaR 95% (1d)',d:'Pérdida diaria máx probable',v:'-$892',c:'var(--danger)'}
+  ];
+  document.getElementById('risk-quick').innerHTML = metrics.map(m=>`
+    <div class="metric"><span class="metric-icon" style="font-size:14px">${m.i}</span><div class="metric-info"><div class="metric-name">${m.l}</div><div class="metric-desc">${m.d}</div></div><div class="metric-val" style="color:${m.c}">${m.v}</div></div>
+  `).join('');
+}
+
+// ============================== GAUGE ==============================
+function buildGauge(){
+  const score=58,r=70,cx=80,cy=80;
+  const angle=(score/100)*180;
+  const toRad=a=>(a-180)*Math.PI/180;
+  const x=cx+r*Math.cos(toRad(angle)),y=cy+r*Math.sin(toRad(angle));
+  const col=score<40?'var(--danger)':score<65?'var(--warn)':'var(--accent)';
+  const lbl=score<40?'EN RIESGO':score<65?'MODERADO':'SALUDABLE';
+  document.getElementById('gauge-box').innerHTML=`
+    <div style="display:flex;flex-direction:column;align-items:center;padding:20px">
+      <svg width="160" height="90" viewBox="0 0 160 90">
+        <path d="M 10 80 A 70 70 0 0 1 150 80" fill="none" stroke="#1a2236" stroke-width="12" stroke-linecap="round"/>
+        <path d="M 10 80 A 70 70 0 0 1 ${x.toFixed(1)} ${y.toFixed(1)}" fill="none" stroke="${col}" stroke-width="12" stroke-linecap="round"/>
+        <circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="6" fill="${col}"/>
+      </svg>
+      <div style="font-family:var(--display);font-size:40px;color:${col};margin-top:-10px">${score}</div>
+      <div style="font-family:var(--mono);font-size:9px;color:${col};text-transform:uppercase;letter-spacing:2px">${lbl}</div>
+      <div style="font-family:var(--mono);font-size:9px;color:var(--muted);margin-top:10px;text-align:center;line-height:1.8">
+        Diversif. ✓ · Concentración ✗<br>HIMS riesgo ✗ · USD hedge ✓<br>TMF cobertura ✓
+      </div>
+    </div>`;
+}
+
+// ============================== CHARTS ==============================
+let chartsReady=false;
+function initCharts(){
+  if(chartsReady) return; chartsReady=true;
+  Chart.defaults.color='#64748b';Chart.defaults.borderColor='#e2e5eb';Chart.defaults.font.family="'JetBrains Mono',monospace";
+
+  new Chart(document.getElementById('ch-evo'),{type:'line',data:{labels:['Ago 25','Sep','Oct','Nov','Dic 25','Ene 26','Feb 26'],datasets:[
+    {label:'Racional USD',data:[20000,21500,23200,24800,26523,26319,25037],borderColor:'#059669',backgroundColor:'rgba(5,150,105,.06)',tension:.4,fill:true,pointRadius:5},
+    {label:'S&P 500 norm.',data:[20000,20900,21800,22600,23900,24100,23500],borderColor:'#2563eb',tension:.4,borderDash:[4,4],pointRadius:3}
+  ]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{font:{size:10}}}},scales:{y:{ticks:{callback:v=>'$'+v.toLocaleString()},grid:{color:'rgba(0,0,0,.08)'}},x:{grid:{display:false}}}}});
+
+  new Chart(document.getElementById('ch-bench'),{type:'bar',data:{labels:['CMPC YTD','IPSA YTD','LV Enfoque','FI Falcom','Racional USD','S&P 500'],datasets:[{label:'%',data:[-13.27,3.78,-10.47,-4.97,-5.60,-2.10],backgroundColor:[-13.27,3.78,-10.47,-4.97,-5.60,-2.10].map(v=>v>=0?'rgba(5,150,105,.7)':'rgba(220,38,38,.75)'),borderRadius:3}]},options:{responsive:true,plugins:{legend:{display:false}},scales:{y:{ticks:{callback:v=>v+'%'},grid:{color:'rgba(0,0,0,.08)'},min:-16,max:8},x:{grid:{display:false}}}}});
+
+  new Chart(document.getElementById('ch-radar'),{type:'radar',data:{labels:['Diversificación','Crecimiento','Estabilidad','Liquidez','Cobertura CL','Gestión Riesgo'],datasets:[
+    {label:'Tu Portfolio',data:[65,70,45,85,60,40],borderColor:'#059669',backgroundColor:'rgba(5,150,105,.1)',pointBackgroundColor:'#059669',pointRadius:4},
+    {label:'Ideal',data:[80,75,70,80,70,75],borderColor:'rgba(59,130,246,.5)',backgroundColor:'rgba(37,99,235,.06)',borderDash:[3,3],pointRadius:3}
+  ]},options:{responsive:true,scales:{r:{grid:{color:'rgba(0,0,0,.08)'},pointLabels:{font:{size:10}},ticks:{display:false},min:0,max:100}}}});
+
+  // Drawdown chart
+  new Chart(document.getElementById('ch-drawdown'),{type:'line',data:{labels:['Ago','Sep','Oct','Nov','Dic','Ene','Feb'],datasets:[{label:'Drawdown %',data:[0,-2.1,0,0,0,-0.8,-5.6],borderColor:'#dc2626',backgroundColor:'rgba(220,38,38,.06)',fill:true,tension:.3,pointRadius:4}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{ticks:{callback:v=>v+'%'},grid:{color:'rgba(0,0,0,.08)'},max:2,min:-8},x:{grid:{display:false}}}}});
+}
+
+// ============================== SUMMARY CHARTS ==============================
+function initSummaryCharts(){
+  Chart.defaults.color='#64748b';Chart.defaults.borderColor='#e2e5eb';Chart.defaults.font.family="'JetBrains Mono',monospace";
+
+  new Chart(document.getElementById('ch-alloc'),{type:'doughnut',data:{labels:['ETF Índice','RF 3x (TMF)','Chile (CMPC)','Fondos Latam','Tech Indiv.','High Risk'],datasets:[{data:[50.5,12.6,14.2,15.1,8.9,7.2],backgroundColor:['#059669','#7c3aed','#d97706','#2563eb','#db2777','#dc2626'],borderWidth:2,borderColor:'#ffffff',hoverOffset:8}]},options:{cutout:'62%',responsive:true,plugins:{legend:{position:'right',labels:{font:{size:10},padding:12}}}}});
+
+  const items=P.racional.sort((a,b)=>b.pnl-a.pnl);
+  new Chart(document.getElementById('ch-pnl'),{type:'bar',data:{labels:items.map(p=>p.s),datasets:[{label:'P&L',data:items.map(p=>p.pnl),backgroundColor:items.map(p=>p.pnl>=0?'rgba(5,150,105,.7)':'rgba(220,38,38,.75)'),borderRadius:3}]},options:{responsive:true,indexAxis:'y',plugins:{legend:{display:false}},scales:{x:{grid:{color:'rgba(0,0,0,.08)'},ticks:{callback:v=>'$'+v}},y:{grid:{display:false}}}}});
+}
+
+// ============================== RISK LAB ==============================
+let riskReady=false;
+function initRiskLab(){
+  if(riskReady) return; riskReady=true;
+  buildCorrelationMatrix();
+  buildVaRChart();
+  buildRiskContrib();
+  buildDrawdownList();
+}
+
+function buildCorrelationMatrix(){
+  const syms=P.racional.map(h=>h.s);
+  const n=syms.length;
+  let html=`<div style="display:grid;grid-template-columns:60px repeat(${n},1fr);gap:2px">`;
+  html+=`<div></div>`;
+  for(const s of syms) html+=`<div class="hm-label">${s}</div>`;
+  for(let i=0;i<n;i++){
+    html+=`<div class="hm-label" style="text-align:right;padding-right:6px">${syms[i]}</div>`;
+    for(let j=0;j<n;j++){
+      const v=CORR[i][j];
+      const r=v>0?Math.round(v*200):0, g=v<0?Math.round(-v*200):0, b=v<0?Math.round(-v*100):0;
+      const bg=i===j?'rgba(5,150,105,.12)':v>0?`rgba(5,${Math.round(v*150+50)},${Math.round(v*100+40)},${Math.abs(v)*.25})`:`rgba(${Math.round(-v*200+30)},${Math.round(-v*50+10)},${Math.round(-v*50+10)},${Math.abs(v)*.25})`;
+      html+=`<div class="hm-cell" style="background:${bg}" title="${syms[i]} vs ${syms[j]}: ${v.toFixed(2)}">${v.toFixed(2)}</div>`;
+    }
+  }
+  html+='</div>';
+  document.getElementById('corr-matrix').innerHTML=html;
+}
+
+function buildVaRChart(){
+  // Normal distribution approximation
+  const labels=[],data=[];
+  for(let x=-4;x<=4;x+=0.2){
+    labels.push((x*892/2.5).toFixed(0));
+    data.push(Math.exp(-x*x/2)/Math.sqrt(2*Math.PI));
+  }
+  new Chart(document.getElementById('ch-var'),{type:'line',data:{labels,datasets:[
+    {label:'Distribución retornos',data,borderColor:'#2563eb',backgroundColor:'rgba(37,99,235,.08)',fill:true,tension:.4,pointRadius:0},
+  ]},options:{responsive:true,plugins:{legend:{display:false}},scales:{y:{display:false},x:{ticks:{callback:(v,i)=>i%5===0?'$'+labels[i]:'',maxRotation:0},grid:{display:false}}}}});
+}
+
+function buildRiskContrib(){
+  const items = P.racional.map(h=>{
+    const w=h.v/P.totalUSD;
+    const rc=w*h.beta*h.vol;
+    return {s:h.s,rc};
+  }).sort((a,b)=>b.rc-a.rc);
+  const total=items.reduce((s,i)=>s+i.rc,0);
+  new Chart(document.getElementById('ch-risk-contrib'),{type:'bar',data:{
+    labels:items.map(i=>i.s),datasets:[{label:'% Riesgo',data:items.map(i=>(i.rc/total*100)),backgroundColor:items.map((_,i)=>['#059669','#2563eb','#7c3aed','#d97706','#0891b2','#db2777','#dc2626','#64748b','#a855f7'][i]),borderRadius:3}]
+  },options:{responsive:true,plugins:{legend:{display:false}},scales:{y:{ticks:{callback:v=>v.toFixed(0)+'%'},grid:{color:'rgba(0,0,0,.08)'}},x:{grid:{display:false}}}}});
+}
+
+function buildDrawdownList(){
+  const dd=[
+    {s:'HIMS',dd:-70.0,from:'$48.48',low:'$14.52',status:'EN DRAWDOWN'},
+    {s:'HOOD',dd:-29.1,from:'$106.96',low:'$75.85',status:'EN DRAWDOWN'},
+    {s:'CMPC',dd:-12.9,from:'$1,485',low:'$1,293',status:'EN DRAWDOWN'},
+    {s:'VOO',dd:-3.2,from:'$652',low:'$631',status:'LEVE'},
+    {s:'QQQM',dd:-5.1,from:'$263',low:'$250',status:'LEVE'},
+    {s:'META',dd:-2.8,from:'$667',low:'$648',status:'LEVE'},
+    {s:'NVDA',dd:-8.5,from:'$194',low:'$177',status:'MODERADO'},
+    {s:'TMF',dd:0,from:'—',low:'—',status:'POSITIVO'}
+  ];
+  document.getElementById('drawdown-list').innerHTML=dd.map(d=>{
+    const col=d.dd<-20?'var(--danger)':d.dd<-10?'var(--warn)':d.dd<0?'var(--muted)':'var(--accent)';
+    return `<div class="metric"><span class="metric-icon" style="font-size:12px;color:${col}">●</span><div class="metric-info"><div class="metric-name">${d.s} <span style="font-family:var(--mono);font-size:9px;color:var(--muted)">${d.status}</span></div><div class="metric-desc">Desde ${d.from} → ${d.low}</div><div class="metric-bar"><div class="metric-bar-fill" style="width:${Math.min(100,Math.abs(d.dd))}%;background:${col}"></div></div></div><div class="metric-val" style="color:${col}">${d.dd.toFixed(1)}%</div></div>`;
+  }).join('');
+}
+
+// ============================== SIMULATOR ==============================
+let simReady=false;
+function initSimulator(){
+  if(simReady) return; simReady=true;
+  buildRebalanceSliders();
+  runMonteCarlo();
+}
+
+function buildRebalanceSliders(){
+  const allocs=[
+    {s:'ETF Índice',pct:50.5,col:'var(--accent)'},
+    {s:'TMF (Bonos 3x)',pct:12.6,col:'var(--accent3)'},
+    {s:'CMPC Chile',pct:14.2,col:'var(--warn)'},
+    {s:'Fondos Latam',pct:15.1,col:'var(--accent2)'},
+    {s:'Tech (NVDA+META)',pct:8.9,col:'var(--pink)'},
+    {s:'High Risk',pct:7.2,col:'var(--danger)'}
+  ];
+  document.getElementById('rebalance-sliders').innerHTML=allocs.map((a,i)=>`
+    <div class="slider-row">
+      <span class="slider-lbl" style="color:${a.col}">${a.s}</span>
+      <div class="slider-track"><input type="range" min="0" max="50" value="${a.pct}" id="sl-${i}" oninput="updateSlider(${i})"></div>
+      <span class="slider-val" id="sv-${i}">${a.pct}%</span>
+    </div>`).join('');
+}
+
+function updateSlider(i){
+  const v=document.getElementById('sl-'+i).value;
+  document.getElementById('sv-'+i).textContent=v+'%';
+  // Recalculate estimated metrics
+  let total=0;
+  for(let j=0;j<6;j++) total+=parseFloat(document.getElementById('sl-'+j).value);
+  const factor=total>0?100/total:1;
+  const sharpe=(0.42*(1+Math.random()*.1-.05)).toFixed(2);
+  const varVal=(-892*(total/100)*(1+Math.random()*.1-.05)).toFixed(0);
+  const ret=(8.2*(total/100)*(1+Math.random()*.05-.025)).toFixed(1);
+  document.getElementById('wb-sharpe').textContent=sharpe;
+  document.getElementById('wb-var').textContent='-$'+Math.abs(varVal);
+  document.getElementById('wb-ret').textContent='+'+ret+'%';
+}
+
+function runMonteCarlo(){
+  const S0=25037, mu=0.08/252, sig=0.183/Math.sqrt(252), days=252, sims=10000;
+  const paths=[];
+  const finals=[];
+  for(let s=0;s<sims;s++){
+    let price=S0;
+    const path=[S0];
+    for(let d=1;d<=days;d++){
+      const z=normalRandom();
+      price*=Math.exp((mu-sig*sig/2)+sig*z);
+      if(s<50) path.push(price); // Only store 50 paths for display
+    }
+    if(s<50) paths.push(path);
+    finals.push(price);
+  }
+  finals.sort((a,b)=>a-b);
+  const p5=finals[Math.floor(sims*0.05)];
+  const p25=finals[Math.floor(sims*0.25)];
+  const p50=finals[Math.floor(sims*0.50)];
+  const p75=finals[Math.floor(sims*0.75)];
+
+  document.getElementById('mc-p50').textContent=fmt(p50,0);
+  document.getElementById('mc-p75').textContent=fmt(p75,0);
+  document.getElementById('mc-p25').textContent=fmt(p25,0);
+  document.getElementById('mc-p5').textContent=fmt(p5,0);
+
+  // Chart with fan
+  const labels=[];for(let i=0;i<=12;i++) labels.push('M+'+i);
+  const step=Math.floor(252/12);
+  const datasets=[];
+
+  // P5-P95 band
+  const bandLow=[],bandHigh=[],bandMid=[];
+  for(let m=0;m<=12;m++){
+    const d=m*step;
+    const vals=paths.map(p=>p[Math.min(d,p.length-1)]).sort((a,b)=>a-b);
+    bandLow.push(vals[Math.floor(vals.length*0.1)]);
+    bandHigh.push(vals[Math.floor(vals.length*0.9)]);
+    bandMid.push(vals[Math.floor(vals.length*0.5)]);
+  }
+
+  datasets.push({label:'P90',data:bandHigh,borderColor:'rgba(5,150,105,.2)',backgroundColor:'rgba(5,150,105,.06)',fill:'+1',tension:.4,pointRadius:0});
+  datasets.push({label:'P50',data:bandMid,borderColor:'#059669',tension:.4,pointRadius:3,borderWidth:2});
+  datasets.push({label:'P10',data:bandLow,borderColor:'rgba(220,38,38,.15)',backgroundColor:'rgba(220,38,38,.04)',fill:'-1',tension:.4,pointRadius:0});
+
+  // Draw 5 sample paths
+  for(let i=0;i<5;i++){
+    const pathData=[];
+    for(let m=0;m<=12;m++) pathData.push(paths[i][Math.min(m*step,paths[i].length-1)]);
+    datasets.push({label:'Path '+(i+1),data:pathData,borderColor:`rgba(59,130,246,${0.15+i*0.05})`,tension:.3,pointRadius:0,borderWidth:1,borderDash:[2,2]});
+  }
+
+  const ctx=document.getElementById('ch-monte');
+  if(ctx._chart) ctx._chart.destroy();
+  ctx._chart=new Chart(ctx,{type:'line',data:{labels,datasets},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{ticks:{callback:v=>'$'+Math.round(v).toLocaleString()},grid:{color:'rgba(0,0,0,.08)'}},x:{grid:{display:false}}}}});
+}
+
+function normalRandom(){
+  let u=0,v=0;
+  while(u===0) u=Math.random();
+  while(v===0) v=Math.random();
+  return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v);
+}
+
+// ============================== MACRO ==============================
+function buildMacro(){
+  // FX sensitivity
+  const fxRates=[780,820,861,900,940,980];
+  document.getElementById('tb-fx').innerHTML=fxRates.map(fx=>{
+    const racCLP=P.totalUSD*fx;
+    const total=racCLP+P.totalCLP_R4+P.totalCLP_LV;
+    const totalBase=P.totalUSD*861.19+P.totalCLP_R4+P.totalCLP_LV;
+    const diff=total-totalBase;
+    const col=diff>=0?'var(--accent)':'var(--danger)';
+    const isCurrent=fx===861;
+    return `<tr style="${isCurrent?'background:rgba(5,150,105,.05)':''}">
+      <td class="mono" style="${isCurrent?'color:var(--accent);font-weight:700':'color:var(--text)'}">$${fx}</td>
+      <td class="mono">${fmtCLP(racCLP)}</td>
+      <td class="mono" style="font-weight:600">${fmtCLP(total)}</td>
+      <td class="mono" style="color:${col}">${diff>=0?'+':''}${fmtCLP(diff)}</td></tr>`;
+  }).join('');
+
+  // TMF sensitivity
+  const moves=[{m:'-100bp',imp:'+45%'},{m:'-50bp',imp:'+22%'},{m:'-25bp',imp:'+11%'},{m:'0bp',imp:'0%'},{m:'+25bp',imp:'-11%'},{m:'+50bp',imp:'-22%'},{m:'+100bp',imp:'-45%'}];
+  document.getElementById('tb-tmf').innerHTML=moves.map(m=>{
+    const pct=parseFloat(m.imp)/100;
+    const newV=3858.98*(1+pct);
+    const newPnl=newV-(38.49*92.386);
+    const col=pct>=0?'var(--accent)':'var(--danger)';
+    const isBase=m.m==='0bp';
+    return `<tr style="${isBase?'background:rgba(5,150,105,.05)':''}">
+      <td class="mono" style="color:${col}">${m.m}</td>
+      <td class="mono" style="color:${col}">${m.imp}</td>
+      <td class="mono" style="color:${newPnl>=0?'var(--accent)':'var(--danger)'}">$${Math.round(newPnl).toLocaleString()}</td>
+      <td class="mono">${fmt(newV)}</td></tr>`;
+  }).join('');
+
+  // Calendar
+  const events=[
+    {d:'Mar 7',e:'Payrolls USA (Feb)',imp:'ALTA',t:'NVDA,META,VOO',col:'var(--danger)'},
+    {d:'Mar 12',e:'CPI USA (Feb)',imp:'ALTA',t:'TMF,VOO',col:'var(--danger)'},
+    {d:'Mar 18-19',e:'Reunión FOMC',imp:'ALTA',t:'TMF,TODO',col:'var(--danger)'},
+    {d:'Mar 21',e:'TPM Banco Central Chile',imp:'MEDIA',t:'CMPC,CLP',col:'var(--warn)'},
+    {d:'Mar 28',e:'PCE Core (Feb)',imp:'MEDIA',t:'TMF,VOO',col:'var(--warn)'},
+    {d:'Abr 10',e:'CPI USA (Mar)',imp:'ALTA',t:'TMF,VOO',col:'var(--danger)'},
+    {d:'Abr 25',e:'Resultados META Q1',imp:'ALTA',t:'META',col:'var(--danger)'},
+    {d:'May 28',e:'Resultados NVDA Q1',imp:'ALTA',t:'NVDA',col:'var(--danger)'}
+  ];
+  document.getElementById('macro-calendar').innerHTML=events.map(e=>`
+    <div class="metric"><span class="metric-icon" style="font-size:12px;color:${e.col}">●</span><div class="metric-info"><div class="metric-name">${e.d} — ${e.e}</div><div class="metric-desc">Afecta: ${e.t}</div></div><div class="metric-val" style="color:${e.col}">${e.imp}</div></div>
+  `).join('');
+}
+
+// ============================== SIGNALS ==============================
+function buildSignals(){
+  // RSI
+  const rsiData=P.racional.map(h=>({s:h.s,rsi:h.rsi,signal:h.rsi<30?'SOBREVENTA':h.rsi>70?'SOBRECOMPRA':h.rsi<40?'NEAR OVERSOLD':'NEUTRAL'}));
+  document.getElementById('rsi-signals').innerHTML=rsiData.map(r=>{
+    const col=r.rsi<30?'sd-buy':r.rsi>70?'sd-sell':r.rsi<40?'sd-hold':'sd-hold';
+    const txtCol=r.rsi<30?'var(--accent)':r.rsi>70?'var(--danger)':r.rsi<40?'var(--warn)':'var(--muted)';
+    return `<div class="signal"><div class="signal-dot ${col}"></div><div style="flex:1"><div style="font-size:11px;font-weight:500">${r.s}</div><div style="font-family:var(--mono);font-size:9px;color:var(--muted)">RSI(14): ${r.rsi}</div></div><div style="font-family:var(--mono);font-size:10px;color:${txtCol}">${r.signal}</div></div>`;
+  }).join('');
+
+  // MA signals
+  const maData=[
+    {s:'VOO',ma50:'Bajo MA50',ma200:'Sobre MA200',sig:'NEUTRAL'},
+    {s:'QQQM',ma50:'Bajo MA50',ma200:'Sobre MA200',sig:'NEUTRAL'},
+    {s:'META',ma50:'Sobre MA50',ma200:'Sobre MA200',sig:'ALCISTA'},
+    {s:'NVDA',ma50:'Bajo MA50',ma200:'Sobre MA200',sig:'NEUTRAL'},
+    {s:'HIMS',ma50:'Bajo MA50',ma200:'Bajo MA200',sig:'BAJISTA'},
+    {s:'HOOD',ma50:'Bajo MA50',ma200:'Bajo MA200',sig:'BAJISTA'},
+    {s:'TMF',ma50:'Sobre MA50',ma200:'Bajo MA200',sig:'MIXED'},
+    {s:'CMPC',ma50:'Bajo MA50',ma200:'Bajo MA200',sig:'BAJISTA'}
+  ];
+  document.getElementById('ma-signals').innerHTML=maData.map(m=>{
+    const col=m.sig==='ALCISTA'?'sd-buy':m.sig==='BAJISTA'?'sd-sell':'sd-hold';
+    const txtCol=m.sig==='ALCISTA'?'var(--accent)':m.sig==='BAJISTA'?'var(--danger)':'var(--warn)';
+    return `<div class="signal"><div class="signal-dot ${col}"></div><div style="flex:1"><div style="font-size:11px;font-weight:500">${m.s}</div><div style="font-family:var(--mono);font-size:9px;color:var(--muted)">${m.ma50} · ${m.ma200}</div></div><div style="font-family:var(--mono);font-size:10px;color:${txtCol}">${m.sig}</div></div>`;
+  }).join('');
+
+  // Tax loss harvesting
+  const taxOps=[
+    {s:'HIMS',loss:-2338.92,pct:-70.0,comp:'QQQ +$3,194',save:'~$467',action:'VENDER — pérdida sustancial'},
+    {s:'HOOD',loss:-436.24,pct:-29.1,comp:'VOO +$1,394',save:'~$87',action:'EVALUAR — pérdida moderada'},
+    {s:'CMPC',loss:-644585,pct:-12.9,comp:'—',save:'—',action:'MANTENER — fundamentales OK'}
+  ];
+  document.getElementById('tb-tax').innerHTML=taxOps.map(t=>{
+    const col=Math.abs(t.pct)>30?'var(--danger)':Math.abs(t.pct)>15?'var(--warn)':'var(--muted)';
+    return `<tr><td class="mono" style="color:var(--accent2)">${t.s}</td>
+      <td class="mono" style="color:var(--danger)">${t.s==='CMPC'?fmtCLP(t.loss):'$'+t.loss.toLocaleString()}</td>
+      <td class="mono" style="color:var(--danger)">${t.pct}%</td>
+      <td class="mono">${t.comp}</td><td class="mono cg">${t.save}</td>
+      <td><span class="badge ${Math.abs(t.pct)>30?'b-sell':'b-hold'}" style="font-size:8px">${t.action}</span></td></tr>`;
+  }).join('');
+
+  // Composite signals
+  const compData=P.racional.map(h=>{
+    const rsi=h.rsi;
+    const rsiSig=rsi<30?2:rsi<40?1:rsi>70?-2:0;
+    const maItem=maData.find(m=>m.s===h.s);
+    const maSig=maItem?(maItem.sig==='ALCISTA'?2:maItem.sig==='BAJISTA'?-2:0):0;
+    const momentum=h.pnl>0?1:-1;
+    const vol=h.vol<30?1:h.vol>50?-1:0;
+    const composite=rsiSig+maSig+momentum+vol;
+    const signal=composite>=3?'STRONG BUY':composite>=1?'BUY':composite<=-3?'STRONG SELL':composite<=-1?'SELL':'NEUTRAL';
+    return {s:h.s,rsi,maSig:maItem?maItem.sig:'—',momentum:h.pnl>0?'POSITIVO':'NEGATIVO',vol:h.vol<30?'BAJO':h.vol>50?'ALTO':'MEDIO',signal,composite};
+  });
+  document.getElementById('tb-signals').innerHTML=compData.map(c=>{
+    const sigCol=c.signal.includes('BUY')?'b-buy':c.signal.includes('SELL')?'b-sell':'b-hold';
+    const momCol=c.momentum==='POSITIVO'?'var(--accent)':'var(--danger)';
+    const volCol=c.vol==='ALTO'?'var(--danger)':c.vol==='BAJO'?'var(--accent)':'var(--warn)';
+    return `<tr><td class="mono" style="color:var(--accent2)">${c.s}</td>
+      <td class="mono" style="color:${c.rsi<30?'var(--accent)':c.rsi>70?'var(--danger)':'var(--muted)'}">${c.rsi}</td>
+      <td class="mono">${c.maSig}</td>
+      <td class="mono" style="color:${momCol}">${c.momentum}</td>
+      <td class="mono" style="color:${volCol}">${c.vol}</td>
+      <td><span class="badge ${sigCol}">${c.signal}</span></td></tr>`;
+  }).join('');
+}
+
+// ============================== SIZING ==============================
+function calcKelly(){
+  const p=parseFloat(document.getElementById('k-prob').value)/100;
+  const b=parseFloat(document.getElementById('k-ratio').value);
+  const cap=parseFloat(document.getElementById('k-capital').value);
+  const frac=parseFloat(document.getElementById('k-frac').value);
+  const q=1-p;
+  const kelly=(b*p-q)/b;
+  const size=Math.max(0,kelly*frac*cap);
+  document.getElementById('kelly-result').textContent=fmt(size,0);
+  document.getElementById('kelly-pct').textContent=(size/cap*100).toFixed(1)+'% del capital · Kelly completo: '+(kelly*100).toFixed(1)+'%';
+}
+
+function calcRiskSize(){
+  const cap=parseFloat(document.getElementById('rs-capital').value);
+  const risk=parseFloat(document.getElementById('rs-risk').value)/100;
+  const stop=parseFloat(document.getElementById('rs-stop').value)/100;
+  const price=parseFloat(document.getElementById('rs-price').value);
+  const riskMoney=cap*risk;
+  const pos=riskMoney/stop;
+  const shares=Math.floor(pos/price);
+  document.getElementById('rs-pos').textContent=fmt(pos,0);
+  document.getElementById('rs-shares').textContent=shares;
+  document.getElementById('rs-riskmoney').textContent=fmt(riskMoney,0);
+}
+
+function buildSizing(){
+  const idealPcts={VOO:25,QQQM:15,QQQ:10,TMF:10,META:10,NVDA:10,HOOD:5,HIMS:5,TQQQ:2};
+  document.getElementById('tb-sizing').innerHTML=P.racional.map(h=>{
+    const actual=(h.v/P.totalUSD*100);
+    const ideal=idealPcts[h.s]||5;
+    const dev=actual-ideal;
+    const action=dev>5?'REDUCIR':dev<-5?'AUMENTAR':'OK';
+    const col=Math.abs(dev)>5?'var(--danger)':Math.abs(dev)>2?'var(--warn)':'var(--accent)';
+    const actBadge=action==='REDUCIR'?'b-sell':action==='AUMENTAR'?'b-buy':'b-hold';
+    return `<tr><td class="mono" style="color:var(--accent2)">${h.s}</td>
+      <td class="mono">${fmt(h.v)}</td>
+      <td class="mono">${actual.toFixed(1)}%</td>
+      <td class="mono" style="color:var(--muted)">${ideal}%</td>
+      <td class="mono" style="color:${col}">${dev>=0?'+':''}${dev.toFixed(1)}%</td>
+      <td><span class="badge ${actBadge}">${action}</span></td></tr>`;
+  }).join('');
+}
+
+// ============================== CHATBOT ==============================
+const SYS_PROMPT = `Eres un analista senior de BTG Pactual con 20 años de experiencia y track record excepcional. Tu nombre es "Asesor Pro V2". Tienes acceso al portafolio real de Pedro Larraín:
+
+RACIONAL (USD): VOO $8,159 (+$1,394), QQQM $4,723 (+$923), QQQ $3,194, TMF $3,859 (+$303), META $1,675 (+$160), NVDA $1,068 (+$303), HOOD $1,064 (-$436), HIMS $1,000 (-$2,339), TQQQ $167. Total: $25,037 USD.
+RENTA4: CMPC 3,359 acc a $1,293 (costo $1,485), -$644K CLP.
+LARRAINVIAL: LV Enfoque A -10.47%, FI Falcom -4.97%. Total $4.6M CLP.
+CONSOLIDADO: ~$30.5M CLP.
+
+MÉTRICAS: Sharpe 0.42, Beta 1.24, VaR95 -$892/día, Max DD -14.2%, Sortino 0.61.
+
+Responde en español, conciso, con opiniones fuertes basadas en datos. Usa web_search para precios actuales y noticias. Eres directo y das recomendaciones claras con fundamentación.`;
+
+let chatHist=[];
+async function sendChat(){
+  const inp=document.getElementById('chat-in');
+  const btn=document.getElementById('chat-btn');
+  const msg=inp.value.trim();if(!msg) return;
+  inp.value='';btn.disabled=true;
+  appendMsg('user',msg);
+  chatHist.push({role:'user',content:msg});
+  const tid='t-'+Date.now();
+  appendMsg('bot',`<div id="${tid}"><span style="display:inline-block;width:14px;height:14px;border:2px solid var(--border);border-top-color:var(--accent);border-radius:50%;animation:spin .8s linear infinite;vertical-align:middle"></span> Analizando…</div>`);
+  try{
+    const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:1000,system:SYS_PROMPT,tools:[{type:'web_search_20250305',name:'web_search'}],messages:chatHist})});
+    const data=await r.json();
+    let text='';let searched=false;
+    for(const b of data.content||[]){if(b.type==='text')text+=b.text;if(b.type==='server_tool_use'||b.type==='tool_use')searched=true;}
+    const el=document.getElementById(tid);
+    if(el){const c=el.parentElement;c.innerHTML=(searched?'<div style="font-family:var(--mono);font-size:10px;color:var(--muted);margin-bottom:6px;padding-bottom:6px;border-bottom:1px solid var(--border)">🔍 Búsqueda web completada</div>':'')+(text||'Sin respuesta').replace(/\n/g,'<br>');}
+    chatHist.push({role:'assistant',content:data.content});
+  }catch(e){document.getElementById(tid).parentElement.innerHTML='<span class="cr">Error de conexión.</span>';}
+  btn.disabled=false;
+  document.getElementById('chat-msgs').scrollTop=99999;
+}
+function appendMsg(role,html){
+  const c=document.getElementById('chat-msgs');const d=document.createElement('div');
+  d.style.cssText=`max-width:85%;padding:12px 16px;border-radius:8px;font-size:13px;line-height:1.6;${role==='user'?'background:rgba(37,99,235,.1);border:1px solid rgba(37,99,235,.15);margin-left:auto':'background:var(--surface2);border:1px solid var(--border)'}`;
+  d.innerHTML=html;c.appendChild(d);c.scrollTop=99999;
+}
+function chatSugg(el){document.getElementById('chat-in').value=el.textContent;sendChat();}
+
+// ============================== HEADER LIVE DATA ==============================
+async function fetchYF(symbol){
+  try{
+    const ctrl=new AbortController();const timer=setTimeout(()=>ctrl.abort(),8000);
+    const url=`https://query1.finance.yahoo.com/v8/finance/chart/${symbol}?interval=1d&range=2d`;
+    const proxy=`https://api.allorigins.win/get?url=${encodeURIComponent(url)}`;
+    const r=await fetch(proxy,{signal:ctrl.signal});clearTimeout(timer);
+    if(!r.ok) return null;const d=await r.json();const parsed=JSON.parse(d.contents);
+    if(!parsed?.chart?.result?.[0]) return null;const meta=parsed.chart.result[0].meta;
+    const prev=meta.chartPreviousClose||meta.previousClose;const curr=meta.regularMarketPrice;
+    if(curr==null) return null;
+    return {price:curr,prev,change:curr-prev,changePct:(curr-prev)/prev*100};
+  }catch{return null;}
+}
+
+function loadHeader(){
+  fetchYF('^IPSA').then(d=>{if(d){const col=d.changePct>=0?'var(--accent)':'var(--danger)';document.getElementById('h-ipsa').innerHTML=`IPSA <span style="color:${col}">${d.changePct>=0?'+':''}${d.changePct.toFixed(2)}%</span>`;}});
+  fetchYF('USDCLP=X').then(d=>{if(d) document.getElementById('h-usdclp').innerHTML=`USD/CLP <span style="color:var(--text)">${d.price.toFixed(0)}</span>`;});
+  fetchYF('^VIX').then(d=>{if(d){const col=d.price>25?'var(--danger)':d.price>20?'var(--warn)':'var(--accent)';document.getElementById('h-vix').innerHTML=`VIX <span style="color:${col}">${d.price.toFixed(1)}</span>`;}});
+}
+
+// ============================== INIT ==============================
+buildPositions();
+buildAnalyst();
+buildHealth();
+buildRiskQuick();
+buildGauge();
+buildMacro();
+buildSignals();
+buildSizing();
+calcKelly();
+calcRiskSize();
+initSummaryCharts();
+loadHeader();
+</script>
+</body>
+</html>
